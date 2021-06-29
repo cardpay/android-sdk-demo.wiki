@@ -1,0 +1,28 @@
+SDK UI has following methods
+
+|Method|Purpose|
+|---|---|
+|bindNewCardForResult()|This method allows you to get a recurring id for bank card and use this id for further recurring payments. SDK only participates in creating such id, further payments should be made server-to-server.|
+|paymentForResult()|This method allows you to make payment. There are three available methods:<br>- new bank card,<br>- saved bank card (token),<br>- PayPal.<br>If customer saves bank card while payment, your server will get a cardToken. You need to save this token and transmit it to SDK, when customer should want to pay with saved card.<br>You might not want to allow customer to use all those payment methods. Transmit to SDK methods you want to use, and SDK will show only those (if they are allowed by UnlimintServer). We call it checkout.|
+|close()|SDK can be closed via close() method. For example, if INSECURE_EVENT is coming with true.|
+
+To recieve the result after calling a method you have to implement onActivityResult(...) method.
+
+SDK returns different id's for binding and payment methods (recurring id and transaction id). Create an instance of Service and wait for id
+
+   ```Kotlin
+   LocalBroadcastManager.getInstance(this).registerReceiver(listener, IntentFilter(MobileSdk.TransactionData.TRANSACTION_ACTION))
+   val transactionId = intent?.getStringExtra(MobileSdk.TransactionData.TRANSACTION_ID)
+
+   ```
+   
+Please find API details in [Code Documentation](https://github.com/cardpay/android-sdk-demo/blob/main/Code%20Documentation/UnlimintSDK-UI/index.md).
+
+### Card binding
+<img src="https://github.com/cardpay/android-sdk-demo/blob/main/Docs/pics_for_guide/Android_API_Description_Card_binding.png" alt="Card binding component diagram" width="50%" height="50%">
+
+### Checkout and payment
+<img src="https://github.com/cardpay/android-sdk-demo/blob/main/Docs/pics_for_guide/Android_API_Description_Payment.png" alt="Payment component diagram" width="50%" height="50%">
+
+### Root detection
+<img src="https://github.com/cardpay/android-sdk-demo/blob/main/Docs/pics_for_guide/Android_API_Description_Root_detection.png" alt="Root detection component diagram" width="50%" height="50%">
